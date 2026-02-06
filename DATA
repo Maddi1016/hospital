@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Operations Analytics Dashboard Project</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    background-color: #f8f9fa;
+    color: #333;
+}
+h1, h2, h3 {
+    color: #0b5ed7;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+table, th, td {
+    border: 1px solid #444;
+}
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+th {
+    background-color: #0b5ed7;
+    color: white;
+}
+.section {
+    margin-bottom: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hospital Operations Analytics Dashboard</h1>
+<h3>Final Year Project Report</h3>
+<p><b>Student Name:</b> ____________</p>
+<p><b>Roll No:</b> ____________</p>
+<p><b>Department:</b> Computer Science & Engineering</p>
+
+<hr>
+
+<div class="section">
+<h2>1. Introduction</h2>
+<p>
+Hospitals generate large volumes of data related to patient admissions, doctor schedules, 
+resource utilization, and billing. However, most hospitals lack integrated analytics systems 
+to convert this data into actionable insights. This project develops an interactive analytics 
+dashboard to help hospital administrators monitor operations, optimize resources, and improve patient outcomes.
+</p>
+</div>
+
+<div class="section">
+<h2>2. Problem Statement</h2>
+<p>
+Hospitals face challenges such as overcrowding, delayed discharge processes, inefficient staff allocation, 
+and rising operational costs. The objective of this project is to design a data-driven system 
+that provides real-time visibility into hospital operations and supports strategic planning.
+</p>
+</div>
+
+<div class="section">
+<h2>3. Objectives</h2>
+<ul>
+<li>Design a centralized database for hospital operational data</li>
+<li>Calculate hospital KPIs such as bed occupancy, ALOS, and readmission rate</li>
+<li>Build an interactive analytics dashboard</li>
+<li>Identify operational bottlenecks and inefficiencies</li>
+<li>Develop predictive models for future resource planning</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>4. System Architecture</h2>
+<p>
+The system architecture consists of four layers:
+</p>
+<ul>
+<li>Data Source Layer (CSV / Excel)</li>
+<li>Database Layer (PostgreSQL / MySQL)</li>
+<li>ETL & API Layer (Python, Flask / FastAPI)</li>
+<li>Visualization Layer (Power BI / Tableau)</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>5. Data Model and Database Design</h2>
+<p>
+The project uses a relational database model with Patients, Admissions, and Billing tables.
+Primary and foreign key relationships ensure data integrity and enable analytical queries.
+</p>
+</div>
+
+<div class="section">
+<h2>6. Sample Dataset Used</h2>
+
+<h3>Patients Table</h3>
+<table>
+<tr><th>patient_id</th><th>age</th><th>gender</th><th>insurance_type</th></tr>
+<tr><td>1</td><td>25</td><td>Male</td><td>Private</td></tr>
+<tr><td>2</td><td>43</td><td>Female</td><td>Government</td></tr>
+<tr><td>3</td><td>56</td><td>Male</td><td>Private</td></tr>
+<tr><td>4</td><td>34</td><td>Female</td><td>Government</td></tr>
+<tr><td>5</td><td>45</td><td>Male</td><td>Private</td></tr>
+</table>
+
+<h3>Admissions Table</h3>
+<table>
+<tr>
+<th>admission_id</th><th>patient_id</th><th>department</th>
+<th>admission_date</th><th>discharge_date</th><th>branch</th>
+</tr>
+<tr><td>101</td><td>1</td><td>Cardiology</td><td>2025-01-01</td><td>2025-01-04</td><td>Pune</td></tr>
+<tr><td>102</td><td>2</td><td>Pediatrics</td><td>2025-01-03</td><td>2025-01-05</td><td>Hyderabad</td></tr>
+<tr><td>103</td><td>3</td><td>Oncology</td><td>2025-01-03</td><td>2025-01-06</td><td>Bangalore</td></tr>
+<tr><td>104</td><td>4</td><td>Orthopedics</td><td>2025-01-04</td><td>2025-01-07</td><td>Chennai</td></tr>
+<tr><td>105</td><td>5</td><td>Oncology</td><td>2025-01-05</td><td>2025-01-06</td><td>Hyderabad</td></tr>
+</table>
+
+<h3>Billing Table</h3>
+<table>
+<tr><th>bill_id</th><th>patient_id</th><th>total_cost</th><th>procedure_cost</th></tr>
+<tr><td>201</td><td>1</td><td>50000</td><td>30000</td></tr>
+<tr><td>202</td><td>2</td><td>12000</td><td>7000</td></tr>
+<tr><td>203</td><td>3</td><td>80000</td><td>50000</td></tr>
+<tr><td>204</td><td>4</td><td>10000</td><td>6000</td></tr>
+<tr><td>205</td><td>5</td><td>35000</td><td>20000</td></tr>
+</table>
+
+</div>
+
+<div class="section">
+<h2>7. Key Performance Indicators (KPIs)</h2>
+<ul>
+<li>Average Length of Stay (ALOS)</li>
+<li>Bed Occupancy Rate</li>
+<li>Readmission Rate (30 days)</li>
+<li>Doctor Utilization</li>
+<li>Cost per Patient</li>
+<li>Patient Outcomes (Recovered, Improved, Transferred, Deceased)</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>8. Dashboard Design</h2>
+<p>
+The dashboard contains multiple pages such as Hospital Overview, Department Analysis, 
+Branch Comparison, and Predictive Analytics. Filters are provided for department, age group, 
+gender, and insurance type.
+</p>
+</div>
+
+<div class="section">
+<h2>9. Bottleneck Identification</h2>
+<p>
+Threshold-based alerts are implemented. Bed occupancy above 90% triggers overcrowding alerts, 
+high ALOS indicates delayed discharge, and high doctor utilization indicates staff overload.
+</p>
+</div>
+
+<div class="section">
+<h2>10. Predictive Analytics</h2>
+<p>
+Machine learning models such as linear regression and time series forecasting are used to predict 
+future patient inflow and ICU bed demand.
+</p>
+</div>
+
+<div class="section">
+<h2>11. Automated Reporting</h2>
+<p>
+The system generates monthly reports in PDF, Excel, and CSV formats for hospital management.
+</p>
+</div>
+
+<div class="section">
+<h2>12. Results and Discussion</h2>
+<p>
+The dashboard provides real-time hospital performance insights, identifies peak admission times, 
+department workload, and cost inefficiencies.
+</p>
+</div>
+
+<div class="section">
+<h2>13. Conclusion</h2>
+<p>
+This project demonstrates how data analytics and business intelligence tools can transform 
+hospital operations and support data-driven decision-making.
+</p>
+</div>
+
+</body>
+</html>
